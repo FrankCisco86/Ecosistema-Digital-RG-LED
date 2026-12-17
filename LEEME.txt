@@ -1,0 +1,73 @@
+RG LED - PUNTO DE VENTA E INVENTARIO (versión de escritorio, para una sola computadora)
+========================================================================================
+
+Esta versión abre una ventana de programa normal de Windows, sin usar el navegador.
+
+QUÉ NECESITAS (se hace una sola vez)
+1. PostgreSQL con pgAdmin, y la base "rg_led" cargada con el script
+   base_de_datos\rg_led_postgres.sql (ábrelo en el Query Tool de la base rg_led y ejecútalo).
+2. Python 3.10 o superior, de python.org. Al instalarlo marca la casilla "Add python.exe to PATH"
+   y deja marcada la opción "tcl/tk and IDLE" (viene así por defecto); es lo que dibuja la ventana.
+
+PRIMERA VEZ
+1. Abre config.json con el Bloc de notas. Cambia ESCRIBE_AQUI_TU_CONTRASEÑA por la contraseña que
+   definiste al instalar PostgreSQL. Guarda el archivo.
+2. Doble clic en instalar.bat (necesita internet, solo se hace una vez).
+3. Doble clic en iniciar.bat. Se abre la ventana del programa.
+
+PANTALLA DE INICIO
+- Al abrir el programa aparece el logo de RG Led. Haz clic en el logo (o presiona Enter) para entrar
+  a los apartados: Punto de venta, Inventario, Compras, Clientes y Reportes. Suena el audio de inicio.
+- Para volver a la pantalla de inicio usa el botón "Inicio" o el logo pequeño de la barra superior.
+- Archivos en la carpeta assets: logo.png, logo_hover.png, logo_chico.png, logo.ico y sonido_inicio.mp3.
+  Puedes reemplazarlos por otros con el mismo nombre. El audio suena 4 segundos; para cambiarlo edita
+  SONIDO_SEGUNDOS al inicio de app.py. El sonido funciona en Windows.
+
+DÍA A DÍA
+- Doble clic en iniciar.bat para abrir el programa. Puedes cerrarlo con la X como cualquier
+  ventana; no hace falta dejar nada más abierto.
+
+PUNTO DE VENTA (primera pestaña)
+- Escribe en la barra de arriba para buscar, o escanea un código de barras y presiona Enter
+  (o deja que el lector lo haga solo): se agrega directo a la venta.
+- Selecciona un producto de la lista y pulsa "Agregar al carrito", o doble clic sobre él.
+- Los botones "− uno" / "+ uno" / "Quitar" ajustan lo seleccionado en la venta actual.
+- "Sin cliente (opcional)" permite elegir o dar de alta un cliente; no es obligatorio.
+- "Cobrar venta" pide la forma de pago (efectivo, tarjeta o transferencia) y registra la venta.
+  Las piezas vendidas se descuentan solas del inventario.
+- Esta versión no imprime ticket.
+
+INVENTARIO
+- Buscar, filtrar por categoría o por estado (OK, Reordenar, Sin conteo).
+- Doble clic en un producto para ver sus variantes, registrar entradas, salidas o conteos,
+  agregar una variante nueva, editar sus datos y precio, o darlo de baja (no se borra).
+- "Nuevo producto" asigna solo el ITEM y los códigos de barras.
+- "Exportar a CSV" guarda en tu computadora lo que estás viendo, listo para abrir en Excel.
+
+COMPRAS
+- "Nueva compra" arma un pedido a proveedor: busca el producto, indica piezas y costo por pieza,
+  y pulsa "Registrar compra". Las existencias suben solas.
+
+CLIENTES
+- Alta rápida de clientes (nombre y teléfono). Se puede hacer desde aquí o al cobrar una venta.
+
+REPORTES
+- Ingresos de hoy y del periodo, gasto en compras, y los productos más vendidos.
+- "Ver resumen por categoría" abre una ventana con los totales por categoría y subcategoría.
+
+IMPORTANTE
+- Solo funciona en esta computadora, conectada directo a tu PostgreSQL local.
+- Respaldo: en pgAdmin, clic derecho sobre rg_led > Backup..., y guarda el archivo. Conviene
+  hacerlo cada semana, y antes de cualquier cambio grande.
+- Si vuelves a ejecutar rg_led_postgres.sql se borran los conteos y movimientos capturados, pero
+  NO las ventas, compras ni clientes (viven en tablas aparte que el programa crea solas).
+- La primera vez, el programa crea solas las tablas de movimientos, ventas, compras, clientes
+  y proveedores.
+- Este programa no tiene usuarios ni contraseña de acceso propios: lo usa quien se siente frente
+  a la computadora. Para la app de celular hará falta otro diseño, con su propio servidor.
+
+SI ALGO FALLA
+- Un cuadro de error explica qué pasó (contraseña incorrecta, PostgreSQL apagado, falta una
+  tabla). Cópialo tal cual si necesitas ayuda.
+- Si iniciar.bat no abre nada: abre la carpeta, escribe cmd en la barra de direcciones y presiona
+  Enter; ahí escribe iniciar.bat y Enter. El error se queda visible en esa ventana.
